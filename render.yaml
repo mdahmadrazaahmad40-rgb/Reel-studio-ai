@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: reel-studio-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /healthz
+    disk:
+      name: reel-storage
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - { key: STORAGE_DIR, value: /data }
+      - { key: APP_PASSWORD, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: ELEVENLABS_API_KEY, sync: false }
+      - { key: ELEVENLABS_VOICE_ID, sync: false }
+      - { key: OPENAI_API_KEY, sync: false }
+      - { key: VIDEO_PROVIDER, value: none }
