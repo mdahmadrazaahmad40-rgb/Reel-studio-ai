@@ -14,7 +14,7 @@ export function createApp() {
   app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.get('/healthz', (req, res) => res.send('ok'));
-app.get('/', (req, res) => res.sendFile('index.html', { root: '.' }));
+app.get('/', (req, res) => res.sendFile('index.html', { root: '.' });
   'index.html')));
   app.use(basicAuth);
   app.use((req, res, next) => { res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin' }); next(); });
