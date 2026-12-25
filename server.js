@@ -26,4 +26,9 @@ export function createApp() {
   app.use(notFound);
   app.use(errorHandler);
   return app;
-}
+}const app = createApp();
+const port = config.port || process.env.PORT || 3000;
+app.listen(port, () => {
+  console.log(`Server started on port ${port}`);
+});
+
