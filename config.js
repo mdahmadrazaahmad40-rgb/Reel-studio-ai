@@ -7,7 +7,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const num = (v, d) => (Number.isFinite(+v) && v !== undefined && v !== '' ? +v : d);
 
 export const config = {
-  root,
+root: '.',
+  
   port: num(e.PORT, 3000),
   password: e.APP_PASSWORD || '',
   storageDir: e.STORAGE_DIR || join(root, 'storage'),
